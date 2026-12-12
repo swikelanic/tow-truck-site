@@ -10,20 +10,37 @@ import './App.css'
 export default function App(){
   const [darkMode,setDarkMode]=useState(false)
   const [fabOpen,setFabOpen]=useState(false)
+  const [menuOpen,setMenuOpen]=useState(false)
+
+  const closeMenu = () => setMenuOpen(false)
+
   return (
     <BrowserRouter>
     <div className={darkMode ? 'app dark' : 'app light'}>
       <header className="header">
-        <Link to="/" className="logo">🚛 <span>ROBERTFIX</span> <small>TOWING</small></Link>
-        <nav>
-          <NavLink to="/">Home</NavLink>
-          <NavLink to="/services">Services</NavLink>
-          <NavLink to="/pricing">Pricing</NavLink>
-          <NavLink to="/about">About & Reviews</NavLink>
-          <Link to="/contact" className="book-btn">Book Tow →</Link>
+        <Link to="/" className="logo" onClick={closeMenu}>🚛 <span>ROBERTFIX</span> <small>TOWING</small></Link>
+
+        {/* Hamburger - 3 lines - only shows on mobile */}
+        <button className={`hamburger ${menuOpen ? 'open' : ''}`} onClick={()=>setMenuOpen(!menuOpen)} aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav className={`nav-links ${menuOpen ? 'show' : ''}`}>
+          <NavLink to="/" onClick={closeMenu}>Home</NavLink>
+          <NavLink to="/services" onClick={closeMenu}>Services</NavLink>
+          <NavLink to="/pricing" onClick={closeMenu}>Pricing</NavLink>
+          <NavLink to="/about" onClick={closeMenu}>About & Reviews</NavLink>
+          <Link to="/contact" className="book-btn" onClick={closeMenu}>Book Tow →</Link>
           <button onClick={()=>setDarkMode(!darkMode)} className="theme-toggle"><span className="toggle-track"><span className="toggle-thumb">{darkMode?'🌙':'☀️'}</span></span><span className="toggle-label">{darkMode?'Dark':'Light'}</span></button>
+          <a href="tel:0711234567" className="mobile-call" onClick={closeMenu}>📞 Call 071 123 4567</a>
         </nav>
       </header>
+
+      {/* Dark overlay when menu is open - tap to close */}
+      {menuOpen && <div className="menu-overlay" onClick={closeMenu}></div>}
+
       <Routes>
         <Route path="/" element={<Home/>}/>
         <Route path="/services" element={<Services/>}/>
@@ -31,7 +48,9 @@ export default function App(){
         <Route path="/about" element={<About/>}/>
         <Route path="/contact" element={<Contact/>}/>
       </Routes>
+
       <footer>© 2026 Robertfix Towing • Tokoza, Gauteng • 071 123 4567 • 24/7 Emergency Towing</footer>
+
       <div className="fab-container">
         {fabOpen && (<div className="fab-menu">
           <a href="tel:0711234567" className="fab-item call">📞<span>Call Now</span></a>
